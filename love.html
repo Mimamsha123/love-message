@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -49,6 +49,123 @@
         document.getElementById('output').innerText = "Do you love me or not?";
       } else {
         document.getElementById('output').innerText = "Access denied!";
+      }
+    }
+  </script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Secret Message</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      text-align: center;
+      margin-top: 100px;
+    }
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      display: inline-block;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    input, button {
+      margin: 10px;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ff4757;
+    }
+    .message {
+      margin-top: 20px;
+      font-size: 1.5em;
+      color: #d6336c;
+    }
+    .emoji {
+      font-size: 3em;
+      margin-top: 20px;
+    }
+    .celebration {
+      font-size: 2em;
+      color: #28a745;
+      margin-top: 20px;
+      animation: pop 1s ease-in-out infinite alternate;
+    }
+    @keyframes pop {
+      from { transform: scale(1); }
+      to { transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Login Page -->
+  <div id="loginPage" class="box">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username"><br>
+    <input type="password" id="password" placeholder="Password"><br>
+    <button onclick="login()">Login</button>
+    <div id="loginOutput" class="message"></div>
+  </div>
+
+  <!-- Question Page -->
+  <div id="questionPage" class="box" style="display:none;">
+    <h2>Do you love me or not?</h2>
+    <button onclick="answerYes()">Yes ❤️</button>
+    <button onclick="answerNo()">No 💔</button>
+    <div id="response" class="message"></div>
+    <div id="emoji" class="emoji"></div>
+    <div id="percentageBox" style="margin-top:20px; display:none;">
+      <input type="number" id="percentage" placeholder="Enter % of love">
+      <button onclick="checkPercentage()">Submit</button>
+    </div>
+    <div id="celebration" class="celebration"></div>
+  </div>
+
+  <script>
+    function login() {
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+      if(user === "August 11" && pass === "Rainy day") {
+        document.getElementById('loginPage').style.display = "none";
+        document.getElementById('questionPage').style.display = "block";
+      } else {
+        document.getElementById('loginOutput').innerText = "Access denied!";
+      }
+    }
+
+    function answerYes() {
+      document.getElementById('response').innerText = "Yay! 💕 Tell me how much!";
+      document.getElementById('emoji').innerText = "";
+      document.getElementById('percentageBox').style.display = "block";
+      document.getElementById('celebration').innerText = "";
+    }
+
+    function answerNo() {
+      document.getElementById('response').innerText = "Oh no... 😢";
+      document.getElementById('emoji').innerText = "😭😭😭";
+      document.getElementById('percentageBox').style.display = "none";
+      document.getElementById('celebration').innerText = "";
+    }
+
+    function checkPercentage() {
+      const percent = document.getElementById('percentage').value;
+      if(percent == 100) {
+        document.getElementById('celebration').innerText = "🎉 HURRAY! 🎉";
+      } else {
+        document.getElementById('celebration').innerText = "";
       }
     }
   </script>
